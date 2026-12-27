@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-950: #091c30;
+  --color-navy-900: #0e2a47;
+  --color-navy-800: #163d63;
+  --color-navy-700: #21517d;
+
+  --color-petrol-700: #154b5e;
+  --color-petrol-600: #1b5e75;
+  --color-petrol-500: #257a96;
+  --color-petrol-100: #e3eef2;
+
+  --color-sand-50: #faf8f4;
+  --color-sand-100: #f2efe9;
+  --color-sand-200: #e4ded3;
+  --color-sand-300: #d1c8b9;
+
+  --color-canvas: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-ink-900: #111c26;
+  --color-ink-700: #334150;
+  --color-ink-500: #556372;
+  --color-ink-400: #72808e;
+  --color-line: #dce2e8;
+
+  --color-alert-critical: #9e2f2b;
+  --color-alert-critical-bg: #f8eceb;
+  --color-alert-high: #9a5216;
+  --color-alert-high-bg: #f9f0e6;
+  --color-alert-moderate: #876817;
+  --color-alert-moderate-bg: #f8f3e3;
+  --color-alert-low: #1d6455;
+  --color-alert-low-bg: #eaf3f1;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    background-color: var(--color-canvas);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink-900);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--color-petrol-600);
+    outline-offset: 2px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom hairline scrollbars for dense institutional tables */
+.table-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.table-scroll::-webkit-scrollbar-track {
+  background: #f5f6f8;
+}
+.table-scroll::-webkit-scrollbar-thumb {
+  background: #c8d1da;
+  border-radius: 4px;
+}
+
+/* Print layout for Executive Summary export */
+@media print {
+  aside,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111c26 !important;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

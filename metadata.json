@@ -1,0 +1,6 @@
+{
+  "name": "Continuidad Educativa 2027–2029",
+  "description": "Dashboard interactivo de análisis de vulnerabilidad educativa, planeación estratégica, procuración de fondos, MEAL y gestión de riesgos para Continuidad Educativa en la Franja de Gaza.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
